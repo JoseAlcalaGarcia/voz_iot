@@ -1,1 +1,4 @@
-import {config} from './config.js';export function observe(log,status,fault){let attempts=0;function open(){const ws=new WebSocket(config.ws);ws.onopen=()=>{status('Conectado');log('WSS abierto')};ws.onmessage=e=>{try{const m=JSON.parse(e.data);if(m.datos?.id_vehiculo===config.vehicle)log('WSS recibido (sin correlación): '+JSON.stringify(m))}catch{log('WSS no JSON')}};ws.onerror=()=>{status('Error');fault()};ws.onclose=()=>{status('Desconectado');fault();if(attempts++<2)setTimeout(open,2000*attempts)}}open()}
+// Bus de eventos en memoria: no abre sockets ni conexiones de red.
+const bus=new EventTarget();
+export function observe(log,status){status('Simulado local');bus.addEventListener('estado',e=>log('Evento WSS SIMULADO: '+JSON.stringify(e.detail)));}
+export function emitLocal(codigo){bus.dispatchEvent(new CustomEvent('estado',{detail:{tipo:'estado_vehiculo',accion:'actualizar',datos:{id_vehiculo:1,codigo},simulado:true}}));}
