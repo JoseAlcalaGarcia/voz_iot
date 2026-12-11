@@ -6,6 +6,14 @@ NAMES=['DETENER','AVANZAR','RETROCEDER','GIRO_DERECHA','GIRO_IZQUIERDA','ROTAR_D
 EXTRA={1:['avanzar hacia adelante','avanza adelante'],2:['retroceder hacia atras','retrocede hacia atras'],3:['girar derecha','giro hacia la derecha','gira hacia la derecha','girar hacia la derecha'],4:['girar izquierda','giro hacia la izquierda','gira hacia la izquierda','girar hacia la izquierda'],5:['rotacion derecha','rotacion a la derecha'],6:['rotacion izquierda','rotacion a la izquierda'],7:['excaba','excabar'],8:['suelta el contenido','soltar el contenido'],9:['prende la luz','prender la luz'],10:['activar sonido','activa sonido','tocar la bocina']}
 for code,name in enumerate(NAMES):
  PHRASES[code]=list(dict.fromkeys([name,*PHRASES[code],*EXTRA.get(code,[])]))
+# Finite grammar: exact full phrases, never substring matching.
+for side,giro,rota in [('derecha',3,5),('izquierda',4,6)]:
+ for prefix in ['giro','gira','girar','dobla','doblar']:
+  PHRASES[giro].extend(prefix+' '+join+side for join in ['', 'a la ', 'hacia la ', 'hacia ', 'a '])
+ for prefix in ['rota','rotar','rotacion','rotación','rotacion de cabina','gira la cabina','girar la cabina']:
+  PHRASES[rota].extend(prefix+' '+join+side for join in ['', 'a la ', 'hacia la ', 'hacia ', 'a '])
+PHRASES[1].extend(['marcha hacia adelante','marcha al frente','avanzar al frente','avanza al frente','hacia adelante','marcha adelante'])
+PHRASES[2].extend(['marcha hacia atras','hacia atras','marcha en reversa','retroceder en reversa'])
 def normalize(s):
  return ' '.join(re.sub(r'[^a-z0-9 ]',' ',''.join(c for c in unicodedata.normalize('NFD',s.lower()) if not unicodedata.combining(c))).split())
 class Proposal(BaseModel):
