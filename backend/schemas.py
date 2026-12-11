@@ -8,12 +8,16 @@ for code,name in enumerate(NAMES):
  PHRASES[code]=list(dict.fromkeys([name,*PHRASES[code],*EXTRA.get(code,[])]))
 # Finite grammar: exact full phrases, never substring matching.
 for side,giro,rota in [('derecha',3,5),('izquierda',4,6)]:
- for prefix in ['giro','gira','girar','dobla','doblar']:
+ for prefix in ['giro','gira','girar','dobla','doblar','vuelta','da vuelta','dar vuelta','da una vuelta','dar una vuelta']:
   PHRASES[giro].extend(prefix+' '+join+side for join in ['', 'a la ', 'hacia la ', 'hacia ', 'a '])
  for prefix in ['rota','rotar','rotacion','rotación','rotacion de cabina','gira la cabina','girar la cabina']:
   PHRASES[rota].extend(prefix+' '+join+side for join in ['', 'a la ', 'hacia la ', 'hacia ', 'a '])
 PHRASES[1].extend(['marcha hacia adelante','marcha al frente','avanzar al frente','avanza al frente','hacia adelante','marcha adelante'])
 PHRASES[2].extend(['marcha hacia atras','hacia atras','marcha en reversa','retroceder en reversa'])
+PHRASES[3].extend(['giro derecho','vuelta derecha','gira al lado derecho'])
+PHRASES[4].extend(['giro izquierdo','vuelta izquierda','gira al lado izquierdo'])
+LIGHT_OFF=[verb+' '+noun for verb in ['apaga','apagar','desactiva','desactivar'] for noun in ['luz','la luz','foco','el foco']]
+PHRASES[9].extend(LIGHT_OFF+[verb+' '+noun for verb in ['activa','activar','enciende','encender','prende','prender'] for noun in ['luz','la luz','foco','el foco']])
 def normalize(s):
  return ' '.join(re.sub(r'[^a-z0-9 ]',' ',''.join(c for c in unicodedata.normalize('NFD',s.lower()) if not unicodedata.combining(c))).split())
 class Proposal(BaseModel):
